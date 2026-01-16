@@ -1,0 +1,1247 @@
+:root {
+    /* Token Updates */
+    --primary-solid: #032E15;
+    --primary-gradient: linear-gradient(180deg, #032E15 0%, #016630 100%);
+    --secondary-gradient: linear-gradient(180deg, rgba(3, 46, 21, 0.6) 0%, rgba(1, 102, 48, 0.6) 100%);
+
+    --text-dark: #032E15;
+    --text-light: #666666;
+    --text-white: #FFFFFF;
+
+    --bg-light: #F0FDF4;
+    --border-color: #e5e7eb;
+
+    --font-heading: 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-accent: 'Oxanium', monospace;
+
+    --container-width: 1200px;
+    --container-width: 1200px;
+    --transition: all 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Animations */
+/* Animations */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-100 {
+    transition-delay: 0.1s;
+}
+
+.delay-200 {
+    transition-delay: 0.2s;
+}
+
+.delay-300 {
+    transition-delay: 0.3s;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    line-height: 1.6;
+    background-color: #fff;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    image-rendering: -webkit-optimize-contrast;
+    /* Webkit fix */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Hero Section (New Header) --- */
+.hero-section {
+    background: url('../assets/Image_fx (12) 1.png') no-repeat center bottom;
+    background-size: cover;
+    min-height: 700px;
+    /* Reduced from 4000px Figma weirdness to resonable hero size */
+    position: relative;
+    padding-top: 20px;
+    /* Space for nav */
+    margin-bottom: 80px;
+}
+
+/* Nav is inside Hero now, make sure it floats nicely */
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+}
+
+.logo {
+    font-family: 'Inter', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    background: var(--secondary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+}
+
+.desktop-nav ul {
+    display: flex;
+    gap: 32px;
+}
+
+.desktop-nav a {
+    font-size: 16px;
+    font-weight: 400;
+    color: #162456;
+    transition: var(--transition);
+}
+
+.desktop-nav a:hover {
+    color: var(--primary-solid);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Hero Content */
+.hero-content {
+    padding-top: 20px;
+    /* Further reduced from 60px */
+    max-width: 1200px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(3, 46, 21, 0.6);
+    /* Semi-transparent green from figma */
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 300;
+    margin-bottom: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.hero-title {
+    font-size: 64px;
+    font-weight: 700;
+    color: #032E15;
+    line-height: 1.1;
+    margin-bottom: 40px;
+    letter-spacing: -1.5px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 60px;
+    margin-bottom: 40px;
+}
+
+.h-stat {
+    text-align: left;
+}
+
+.h-val {
+    font-size: 64px;
+    font-weight: 700;
+    background: var(--secondary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+
+.h-label {
+    font-size: 20px;
+    font-weight: 300;
+    color: #0D542B;
+    margin-top: 5px;
+}
+
+.hero-cta {
+    /* Inherits .shop-now-btn but specific sizing */
+    display: inline-block;
+    width: auto;
+    padding: 16px 40px;
+    font-size: 20px;
+    margin-top: 20px;
+    background: #032E15;
+}
+
+/* --- Reused Classes --- */
+.shop-now-btn {
+    background: var(--primary-gradient);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.shop-now-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.shop-now-btn.dark {
+    background: #000;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 2px;
+    background: #333;
+}
+
+.mobile-menu {
+    display: none;
+    background: #fff;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    z-index: 200;
+}
+
+.mobile-menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mobile-menu.active {
+    display: block;
+}
+
+
+/* Product Section */
+.product-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 80px;
+}
+
+.gallery-section {
+    position: sticky;
+    top: 20px;
+}
+
+.main-image-wrapper {
+    position: relative;
+    background: #f7f7f7;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Changed from cover to contain to fit image */
+    image-rendering: auto;
+    /* Revert contrast fix as contain might solve the perceived blur/crop issue */
+}
+
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.left-arrow {
+    left: 15px;
+}
+
+.right-arrow {
+    right: 15px;
+}
+
+.thumbnails-row {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.thumb {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    opacity: 0.7;
+    transition: var(--transition);
+}
+
+.thumb.active {
+    border-color: var(--primary-solid);
+    opacity: 1;
+}
+
+/* Product Details */
+.product-title {
+    font-family: var(--font-heading);
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.rating-stars {
+    color: #032E15;
+    font-size: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rating-stars span {
+    color: #162456;
+    font-weight: 300;
+}
+
+.product-desc {
+    color: #322D2D;
+    font-size: 21px;
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.section-divider {
+    background: linear-gradient(270deg, #032E15 0%, #008236 51.92%, #00C950 100%);
+    color: #fff;
+    padding: 10px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    border-radius: 6px 6px 0 0;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* --- New Subscription UI Styling (Replaces/Extends the above) --- */
+
+/* Stack of Cards */
+.purchase-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.purchase-card {
+    border: 1px solid #CDCDCD;
+    border-radius: 4px;
+    background: #fff;
+    position: relative;
+    padding: 24px;
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.purchase-card.expanded {
+    border: 2px solid #032E15;
+    background: #fff;
+    padding-top: 60px;
+    /* Space for banner */
+}
+
+.most-popular-banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #02Aab0 0%, #00CDAC 100%);
+    /* Adjusted to a greener gradient to match image or use standard green gradient */
+    background: linear-gradient(90deg, #119934 0%, #066e22 100%);
+    /* Closer match to deep green in image */
+    background: #008236;
+    /* Fallback */
+    background: linear-gradient(270deg, #032E15 0%, #008236 51.92%, #00C950 100%);
+    /* Matches Figma/Image */
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+    padding: 8px 0;
+    font-size: 16px;
+    text-transform: capitalize;
+}
+
+/* Header of the card (Radio + Title + Price) */
+.card-header.main-opt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    cursor: pointer;
+}
+
+.opt-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.opt-left input[type="radio"] {
+    accent-color: #032E15;
+    width: 20px;
+    height: 20px;
+    /* Custom styling simulation if needed, but accent-color works for modern */
+    accent-color: #1a5d3a;
+}
+
+/* Custom Radio Look */
+.opt-left input[type="radio"] {
+    appearance: none;
+    background-color: #fff;
+    margin: 0;
+    font: inherit;
+    color: currentColor;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #032E15;
+    /* Green Border */
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+}
+
+.opt-left input[type="radio"]::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transform: scale(0);
+    transition: 120ms transform ease-in-out;
+    box-shadow: inset 1em 1em #032E15;
+    /* Green Dot */
+}
+
+.opt-left input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+
+.p-title {
+    font-size: 20px;
+    color: #322D2D;
+    font-weight: 400;
+}
+
+.purchase-card.expanded .p-title {
+    font-weight: 600;
+    color: #032E15;
+}
+
+.opt-right {
+    text-align: right;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.p-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: #032E15;
+    display: block;
+}
+
+.p-old-price {
+    font-size: 16px;
+    text-decoration: line-through;
+    color: #999;
+    font-weight: 400;
+}
+
+/* Inner selection body */
+.card-body {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid #eee;
+    display: none;
+}
+
+.purchase-card.expanded .card-body {
+    display: block;
+}
+
+.sub-section-title {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+/* Fragrance Grid (Vertical Cards) */
+.fragrance-selection-grid {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.frag-card {
+    flex: 1;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    position: relative;
+    cursor: pointer;
+    background: #FAFAFA;
+    transition: var(--transition);
+}
+
+.frag-card:hover {
+    border-color: #ddd;
+}
+
+.frag-card input {
+    display: none;
+}
+
+.frag-card:has(input:checked) {
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #ddd;
+    /* Example focus ring or just rely on inner changes */
+    background: #fff;
+    /* Actually image shows just clean background, selection indicated by 'frag-dot' mostly */
+}
+
+.best-seller-tag {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #032E15;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.frag-card-inner {
+    padding: 20px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+.frag-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    background: #fff;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+.frag-card:has(input:checked) .frag-dot {
+    border-color: #032E15;
+    background: #032E15;
+    box-shadow: inset 0 0 0 2px #fff;
+}
+
+/* Image colors as per user provided 1,2,0 */
+.frag-card-inner img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    margin-bottom: 5px;
+}
+
+.frag-name {
+    font-size: 13px;
+    color: #666;
+    font-weight: 400;
+}
+
+/* Included Grid */
+.included-grid {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.included-item {
+    flex: 1;
+    border: 1px solid #CDCDCD;
+    border-radius: 6px;
+    padding: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 160px;
+    justify-content: flex-start;
+    gap: 15px;
+}
+
+.inc-label {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.2;
+}
+
+.inc-img-main {
+    height: 100px;
+    object-fit: contain;
+}
+
+.inc-img-group {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.inc-img-group img {
+    height: 60px;
+    object-fit: contain;
+}
+
+/* Benefits List */
+.benefits-list li {
+    font-size: 13px;
+    color: #032E15;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: 400;
+}
+
+.check-icon {
+    color: #032E15;
+    font-weight: bold;
+    font-size: 12px;
+    border: 1.5px solid #032E15;
+    /* Slightly thicker */
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+}
+
+/* CTA */
+.cta-btn.large-green {
+    background: #032E15;
+    /* Deep Green */
+    color: #fff;
+    width: 100%;
+    border-radius: 50px;
+    padding: 18px;
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 30px;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+}
+
+.cta-btn.large-green:hover {
+    background: #054d24;
+}
+
+/* Hide summary line as strictly per image standard? */
+.summary-line.hidden {
+    display: none;
+}
+
+
+/* Stats */
+.stats-stripe {
+    background: var(--primary-gradient);
+    color: #fff;
+    padding: 60px 0;
+    margin-bottom: 80px;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    padding: 20px;
+}
+
+.stat-box h3 {
+    font-size: 50px;
+    font-weight: 700;
+    display: inline-block;
+    line-height: 1;
+}
+
+.stat-box span {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.stat-box p {
+    font-size: 16px;
+    font-weight: 300;
+    opacity: 0.9;
+    margin-top: 10px;
+}
+
+/* Collection Accordion */
+.collection-section h2 {
+    font-size: 36px;
+    font-weight: 600;
+    color: #032E15;
+    margin-bottom: 30px;
+}
+
+.collection-grid {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.accordion-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.accordion-item {
+    border: 1px solid #CDCDCD;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: var(--transition);
+    background: #fff;
+}
+
+.accordion-item.active {
+    border-color: #032E15;
+}
+
+.accordion-header {
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    background: #fff;
+    transition: var(--transition);
+}
+
+.accordion-header h4 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #032E15;
+}
+
+.acc-icon {
+    font-size: 24px;
+    color: #032E15;
+}
+
+.accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 32px;
+    background: #fff;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.accordion-item.active .accordion-body {
+    max-height: 200px;
+    padding-bottom: 24px;
+}
+
+.accordion-body p {
+    font-size: 16px;
+    color: #666;
+    font-weight: 300;
+}
+
+.collection-image {
+    flex: 1;
+}
+
+.collection-image img {
+    width: 100%;
+    border-radius: 14px;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Comparison Table / Why GTG (Updated) */
+.comparison-container {
+    margin-bottom: 80px;
+}
+
+.comparison-container h2 {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #032E15;
+    font-weight: 600;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    padding-bottom: 20px;
+    /* Space for scrollbar if needed */
+}
+
+.comparison-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: separate;
+    /* Changed to separate to allow border-radius on cells */
+    border-spacing: 0;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #e5e5e5;
+    vertical-align: middle;
+}
+
+/* Column Widths */
+.col-qualities {
+    width: 25%;
+    text-align: left;
+    font-weight: 700;
+    color: #333;
+    font-size: 16px;
+    border-bottom: 1px solid #000;
+    /* Distinct header line */
+}
+
+.row-label {
+    text-align: left;
+    font-weight: 700;
+    color: #666666;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* GTG Column Special Styling */
+.col-gtg {
+    width: 25%;
+    background-color: #E9FDF0;
+    /* Light Green */
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-left: 2px dashed #93CEAB;
+    border-right: 2px dashed #93CEAB;
+    border-top: 2px dashed #93CEAB;
+    /* Top border for header */
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.cell-gtg {
+    background-color: #E9FDF0;
+    border-left: 2px dashed #93CEAB;
+    border-right: 2px dashed #93CEAB;
+    color: #032E15;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* Last row rounded corners for GTG col */
+.comparison-table tbody tr:last-child .cell-gtg {
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border-bottom: 2px dashed #93CEAB;
+}
+
+.col-comp {
+    width: 16%;
+    border-bottom: 1px solid #000;
+}
+
+/* Images in Header */
+.brand-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 10px;
+}
+
+.brand-header img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.col-gtg .brand-header img {
+    width: 100px;
+    /* GTG Bigger */
+    height: 100px;
+    border-radius: 8px;
+    /* Slightly sharper as per image */
+    box-shadow: none;
+    background: transparent;
+    object-fit: contain;
+}
+
+.brand-header span {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: #888;
+}
+
+.col-gtg .brand-header span {
+    font-size: 24px;
+    font-weight: 400;
+    color: #032E15;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Icons */
+.icon-check-filled {
+    width: 32px;
+    height: 32px;
+    background: #032E15;
+    color: #fff;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.icon-cross {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #999;
+    color: #666;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 300;
+}
+
+.icon-check-outline {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #999;
+    color: #666;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* Footer */
+footer {
+    background: #032E15;
+    color: #fff;
+    padding: 80px 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 0.5fr 0.5fr 1fr 1.5fr;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Brand Column */
+.brand-col h3 {
+    font-size: 42px;
+    font-weight: 700;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    color: #FFFFFF;
+}
+
+/* Nav Columns */
+.nav-col nav {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.nav-col a {
+    font-family: var(--font-accent);
+    /* Oxanium */
+    font-size: 14px;
+    color: #FFFFFF;
+    font-weight: 300;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.nav-col a:hover {
+    opacity: 0.8;
+}
+
+/* Social Column */
+.social-col nav {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.social-col a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-accent);
+    /* Oxanium */
+    font-size: 14px;
+    color: #FFFFFF;
+    font-weight: 300;
+    text-decoration: none;
+}
+
+/* Newsletter Column */
+.newsletter-col h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #FEF3E4;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.news-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.news-form input {
+    background: transparent;
+    border: 1px solid #FFFFFF;
+    padding: 12px;
+    color: #FFFFFF;
+    flex: 1;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+}
+
+.news-form input::placeholder {
+    color: #ccc;
+}
+
+.news-form button {
+    background: #653B09;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 24px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.privacy-text {
+    font-family: var(--font-accent);
+    /* Oxanium */
+    font-size: 12px;
+    color: #FFFFFF;
+    line-height: 1.5;
+    font-weight: 300;
+}
+
+.privacy-text u {
+    cursor: pointer;
+}
+
+/* Responsive Footer */
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .brand-col {
+        grid-column: span 2;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .newsletter-col {
+        grid-column: span 2;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .news-form {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .news-form button {
+        width: 100%;
+    }
+}
+
+/* General Responsive Fixes from previous block (keeping them) */
+@media (max-width: 900px) {
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .stats-grid {
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+
+    .stat-box {
+        width: 45%;
+    }
+}
+
+@media (max-width: 768px) {
+    .collection-grid {
+        flex-direction: column;
+    }
+
+    .collection-image {
+        width: 100%;
+        order: -1;
+    }
+
+    .hero-title {
+        font-size: 48px;
+    }
+
+    .hero-stats {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-section {
+        position: static;
+    }
+
+    .fragrance-grid {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .stat-box {
+        width: 100%;
+    }
+
+    /* Footer conflict overlap fixed by singular footer media query above, 
+       but keeping general page responsive rules */
+}
